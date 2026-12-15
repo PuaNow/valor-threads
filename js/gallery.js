@@ -54,6 +54,8 @@
     });
   });
 
+  applyShop(cards);
+
   if (!dialog || typeof dialog.showModal !== "function" || !fullImg || !caption) return;
 
   var current = 0;
@@ -147,3 +149,63 @@
     fullImg.removeAttribute("src");
   });
 })();
+
+function externalUrl(value) {
+  if (typeof value !== "string") return "";
+  var url = value.trim();
+  if (!url) return "";
+  try {
+    var parsed = new URL(url);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return "";
+    return parsed.href;
+  } catch (err) {
+    return "";
+  }
+}
+
+function applyShop(cards) {
+  var config = window.SHOP_CONFIG;
+  if (!config || config.enabled !== true) return;
+
+  var storeUrl = externalUrl(config.storeUrl);
+  var price = typeof config.defaultPrice === "string" && config.defaultPrice.trim()
+    ? config.defaultPrice.trim()
+    : "$26.99";
+  var buyUrls = config.buyUrls || {};
+
+  if (storeUrl) {
+    var nav = document.createElement("nav");
+    nav.className = "site-nav";
+    nav.setAttribute("aria-label", "Shop");
+    nav.appendChild(shopAnchor("shop-link", storeUrl, "Shop"));
+    var hero = document.querySelector(".hero-inner");
+    if (hero) hero.appendChild(nav);
+  }
+
+  cards().forEach(function (card) {
+    var number = card.getAttribute("data-design");
+    var specific = externalUrl(buyUrls[number] || "");
+    var href = specific || storeUrl;
+    if (!href) return;
+    var body = card.querySelector(".card-body");
+    if (!body) return;
+    var slot = document.createElement("div");
+    slot.className = "buy-slot";
+    slot.appendChild(shopAnchor("buy", href, "Buy – " + price));
+    body.appendChild(slot);
+  });
+}
+
+function shopAnchor(className, href, label) {
+  var link = document.createElement("a");
+  link.className = className;
+  link.href = href;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.appendChild(document.createTextNode(label));
+  var hint = document.createElement("span");
+  hint.className = "sr-only";
+  hint.textContent = " (opens in a new tab)";
+  link.appendChild(hint);
+  return link;
+}

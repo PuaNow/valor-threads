@@ -303,6 +303,8 @@ img {
 
 .card-body {
   flex: 1;
+  display: flex;
+  flex-direction: column;
   padding: 0.95rem 1.05rem 1.15rem;
   border-top: 1px solid #eadfce;
 }
@@ -363,6 +365,63 @@ img {
   line-height: 1.55;
 }
 
+.site-nav {
+  margin-top: 1.35rem;
+}
+
+.shop-link,
+.buy {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.shop-link {
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+
+.shop-link:hover {
+  background: rgba(228, 208, 161, 0.14);
+  color: #f4efe6;
+}
+
+.buy-slot {
+  margin-top: auto;
+  padding-top: 0.95rem;
+}
+
+.buy {
+  align-self: stretch;
+  width: 100%;
+  background: var(--navy);
+  color: var(--ivory);
+}
+
+.buy:hover {
+  background: #17304f;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .site-footer {
   margin-top: 3rem;
   padding: 2.1rem 0 2.4rem;
@@ -381,7 +440,7 @@ img {
 }
 
 .site-footer .disclaimer {
-  max-width: 38rem;
+  max-width: 42rem;
   margin: 0 auto;
   font-size: 0.95rem;
   line-height: 1.55;
